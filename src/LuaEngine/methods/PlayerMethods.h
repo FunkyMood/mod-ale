@@ -3780,6 +3780,36 @@ namespace LuaPlayer
     }
 
     /**
+     * Opens a quest from the supplied world object for the [Player].
+     *
+     * Unlike SendQuestTemplate, the client receives the actual quest-giver
+     * GUID.  This is required when a script presents a curated list of quests
+     * while preserving the core's normal accept and reward validation.
+     *
+     * @param [WorldObject] source : quest giver shown to the client
+     * @param uint32 questId : entry of a quest
+     * @param bool activateAccept = true : whether the accept button is active
+     */
+    int SendQuestFromWorldObject(lua_State* L, Player* player)
+    {
+        WorldObject* source = ALE::CHECKOBJ<WorldObject>(L, 2);
+        uint32 questId = ALE::CHECKVAL<uint32>(L, 3);
+        bool activateAccept = ALE::CHECKVAL<bool>(L, 4, true);
+
+        Quest const* quest = eObjectMgr->GetQuestTemplate(questId);
+        if (!quest)
+            return 0;
+
+        QuestStatus status = player->GetQuestStatus(questId);
+        if (status == QUEST_STATUS_COMPLETE || status == QUEST_STATUS_INCOMPLETE)
+            player->PlayerTalkClass->SendQuestGiverRequestItems(quest, source->GET_GUID(), player->CanRewardQuest(quest, false), true);
+        else
+            player->PlayerTalkClass->SendQuestGiverQuestDetails(quest, source->GET_GUID(), activateAccept);
+
+        return 0;
+    }
+
+    /**
      * Converts [Player]'s corpse to bones
      */
     int SpawnBones(lua_State* /*L*/, Player* player)
@@ -5177,4 +5207,3 @@ namespace LuaPlayer
     }
 };
 #endif
-

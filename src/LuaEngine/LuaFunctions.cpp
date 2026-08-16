@@ -809,6 +809,7 @@ ALERegister<Player> PlayerMethods[] =
     { "GossipSendPOI", &LuaPlayer::GossipSendPOI },
     { "GossipAddQuests", &LuaPlayer::GossipAddQuests },
     { "SendQuestTemplate", &LuaPlayer::SendQuestTemplate },
+    { "SendQuestFromWorldObject", &LuaPlayer::SendQuestFromWorldObject },
     { "SpawnBones", &LuaPlayer::SpawnBones },
     { "RemovedInsignia", &LuaPlayer::RemovedInsignia },
     { "SendGuildInvite", &LuaPlayer::SendGuildInvite },
