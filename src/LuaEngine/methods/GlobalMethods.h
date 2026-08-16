@@ -1488,9 +1488,17 @@ namespace LuaGlobalFunctions
     {
         const char* query = ALE::CHECKVAL<const char*>(L, 1);
 
+        // FormatQuery returns by value, so the formatted string must outlive
+        // the pointer taken from it. Assigning .c_str() of the temporary left
+        // `query` dangling as soon as the statement ended, and the database
+        // then read freed memory.
+        std::string formattedQuery;
         int numArgs = lua_gettop(L);
         if (numArgs > 1)
-            query = ALE::FormatQuery(L, query).c_str();
+        {
+            formattedQuery = ALE::FormatQuery(L, query);
+            query = formattedQuery.c_str();
+        }
 
         ALEQuery result = WorldDatabase.Query(query);
         if (result)
@@ -1541,9 +1549,17 @@ namespace LuaGlobalFunctions
     {
         const char* query = ALE::CHECKVAL<const char*>(L, 1);
 
+        // FormatQuery returns by value, so the formatted string must outlive
+        // the pointer taken from it. Assigning .c_str() of the temporary left
+        // `query` dangling as soon as the statement ended, and the database
+        // then read freed memory.
+        std::string formattedQuery;
         int numArgs = lua_gettop(L);
         if (numArgs > 1)
-            query = ALE::FormatQuery(L, query).c_str();
+        {
+            formattedQuery = ALE::FormatQuery(L, query);
+            query = formattedQuery.c_str();
+        }
 
         WorldDatabase.Execute(query);
         return 0;
@@ -1565,9 +1581,17 @@ namespace LuaGlobalFunctions
     {
         const char* query = ALE::CHECKVAL<const char*>(L, 1);
 
+        // FormatQuery returns by value, so the formatted string must outlive
+        // the pointer taken from it. Assigning .c_str() of the temporary left
+        // `query` dangling as soon as the statement ended, and the database
+        // then read freed memory.
+        std::string formattedQuery;
         int numArgs = lua_gettop(L);
         if (numArgs > 1)
-            query = ALE::FormatQuery(L, query).c_str();
+        {
+            formattedQuery = ALE::FormatQuery(L, query);
+            query = formattedQuery.c_str();
+        }
 
         QueryResult result = CharacterDatabase.Query(query);
         if (result)
@@ -1611,9 +1635,17 @@ namespace LuaGlobalFunctions
     {
         const char* query = ALE::CHECKVAL<const char*>(L, 1);
 
+        // FormatQuery returns by value, so the formatted string must outlive
+        // the pointer taken from it. Assigning .c_str() of the temporary left
+        // `query` dangling as soon as the statement ended, and the database
+        // then read freed memory.
+        std::string formattedQuery;
         int numArgs = lua_gettop(L);
         if (numArgs > 1)
-            query = ALE::FormatQuery(L, query).c_str();
+        {
+            formattedQuery = ALE::FormatQuery(L, query);
+            query = formattedQuery.c_str();
+        }
 
         CharacterDatabase.Execute(query);
         return 0;
@@ -1635,9 +1667,17 @@ namespace LuaGlobalFunctions
     {
         const char* query = ALE::CHECKVAL<const char*>(L, 1);
 
+        // FormatQuery returns by value, so the formatted string must outlive
+        // the pointer taken from it. Assigning .c_str() of the temporary left
+        // `query` dangling as soon as the statement ended, and the database
+        // then read freed memory.
+        std::string formattedQuery;
         int numArgs = lua_gettop(L);
         if (numArgs > 1)
-            query = ALE::FormatQuery(L, query).c_str();
+        {
+            formattedQuery = ALE::FormatQuery(L, query);
+            query = formattedQuery.c_str();
+        }
 
         QueryResult result = LoginDatabase.Query(query);
         if (result)
@@ -1681,9 +1721,17 @@ namespace LuaGlobalFunctions
     {
         const char* query = ALE::CHECKVAL<const char*>(L, 1);
 
+        // FormatQuery returns by value, so the formatted string must outlive
+        // the pointer taken from it. Assigning .c_str() of the temporary left
+        // `query` dangling as soon as the statement ended, and the database
+        // then read freed memory.
+        std::string formattedQuery;
         int numArgs = lua_gettop(L);
         if (numArgs > 1)
-            query = ALE::FormatQuery(L, query).c_str();
+        {
+            formattedQuery = ALE::FormatQuery(L, query);
+            query = formattedQuery.c_str();
+        }
             
         LoginDatabase.Execute(query);
         return 0;
